@@ -1,0 +1,32 @@
+{
+  "name": "fearless-draft-room",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Fearless-ready League of Legends draft room and scouting cockpit for pro coaches",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "data:champions": "node scripts/fetch-champions.mjs",
+    "data:fetch": "node scripts/fetch-leaguepedia.mjs",
+    "data:train": "node scripts/train-model.mjs",
+    "screens": "node scripts/capture-screens.mjs",
+    "demo:video": "node scripts/make-demo-video.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "puppeteer-core": "^26.2.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.1.0",
+    "vitest": "^3.2.0"
+  }
+}
