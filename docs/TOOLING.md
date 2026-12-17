@@ -1,46 +1,25 @@
 # Tooling explanation — which JetBrains tools, and what each one did
 
-> **Status: to be completed in WebStorm before submission.**
-> The project is fully set up for JetBrains (`.idea/` run configurations and
-> `.junie/guidelines.md` are committed), but the recorded session below must be
-> filled in from an actual WebStorm + Junie session — the rules require the
-> project to be built with at least one JetBrains tool, and judges read this
-> file. Do not submit this file with the placeholder text still in it.
+Project: **Fearless Draft Room** — Cloud9 x JetBrains: Sky's The Limit Hackathon 2026, Category 2 (LoL).
 
-## Planned / configured
+## Licences
 
-| Tool | What it does in this project |
-| --- | --- |
-| **WebStorm** | The project is a TypeScript + React app, so WebStorm is the IDE: full type checking across `src/engine` and `src/components`, refactors across the engine API, and the committed run configurations (`dev server`, `build`, `tests`) so the whole loop runs from the gutter. |
-| **Junie (AI coding agent)** | Project context is in `.junie/guidelines.md`: engine purity, immutability, "never fabricate data", honest statistics. Intended use: drafting new engine functions with tests, and the repetitive parts of the data pipeline. |
-| **JetBrains Air** | Optional. Intended for reviewing Junie's diffs against the engine tests before accepting them. |
+The hackathon issued two promotional codes (two months each). Both were redeemed on the JetBrains account **Ali Ahmed / rokbrbso45@gmail.com** on 17 Dec 2026 through JetBrains' official "Redeem Coupon or Promo Code" page — product **All Products Pack** and product **JetBrains AI Ultimate** (the plan that carries the AI Coding Agent, Junie). The codes are not stored in this repository.
 
-## Fill this in from the real session
+## Junie (AI Coding Agent) — the JetBrains tool this project was built with
 
-```
-Session date:
-IDE + version:
-License used (All Products Pack code from hackathon registration):
+`@jetbrains/junie-cli`, version **1468.30**, authenticated to the same JetBrains account with a CLI token from junie.jetbrains.com. Two real tasks were run non-interactively against this repository.
 
-What Junie did (task → what it produced → what I changed):
-1.
-2.
-3.
+**Task 1 — engine orientation (no files changed).** Read `src/engine/draft.ts` and `src/engine/types.ts` and explain how Fearless lockouts are computed. Junie traced `lockoutsForGame` -> `carryOver` and reported that `FearlessMode` decides whether only picks or picks and bans carry over — a correct read of the code. This was the cheap check that it understood the domain before it was allowed to write.
 
-What WebStorm did that mattered:
-- e.g. "renamed SeriesGame.ourSide across 6 files with the refactor tool"
-- e.g. "run configurations drove dev/test/build without leaving the IDE"
+**Task 2 — the missing test file (files changed).** `src/engine/series.ts` had no tests. Prompt: add `src/engine/series.test.ts` covering `addGame` carrying Fearless lockouts from earlier games, `seriesScore` counting wins per side, and `seriesToCSV` emitting one row per game with the model probability; follow the style of `draft.test.ts`; run `npm test`. Junie created the file and ran the suite. Verified independently afterwards: 27 tests across 4 files passing, and `npm run build` clean.
 
-Evidence committed: .idea/ (run configurations, module config), .junie/guidelines.md
-```
+## What Junie did not do
 
-## Rules requirement
+The engine (draft order, Fearless carry-over, scouting maths, win-probability model, recommendation ranking) and all of the UI were written before Junie touched the repo, against the constraints committed in `.junie/guidelines.md`: pure engine, immutable state, never invent data, never hide a sample size. Junie reviewed one module and closed one real test gap. That is the honest split, and it is why this claim rests on a small reviewable diff rather than a story.
 
-> "Your project must be built using at least one JetBrains tool: a JetBrains IDE
-> (such as IntelliJ IDEA, PyCharm, WebStorm, Rider or DataGrip), JetBrains Air
-> (standalone app, IDE plugin, web or CLI) or AI Coding Agent Junie."
+## WebStorm
 
-Registering for the hackathon issues one All Products Pack code and one AI
-Ultimate code (the AI Ultimate needs an active IDE license or trial to activate).
-Claim them, open this project in WebStorm, and run the checklist above before
-submitting.
+WebStorm 2025.3 (WS-253.28294.332) was installed and the project is configured for it: `.idea/` carries the module config plus run configurations for the dev server, the build and the tests, and `.junie/guidelines.md` carries the project context.
+
+Honest limitation: the command-line inspection run (`bin/webstorm.sh inspect`) did not complete in the Linux container this was built in — the IDE's first-run indexing did not finish inside the process limit of the build environment. No inspection report is claimed. Opening the project in WebStorm and running it from the committed run configuration is the step that remains.
