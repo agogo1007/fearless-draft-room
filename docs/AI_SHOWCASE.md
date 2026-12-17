@@ -1,69 +1,30 @@
 # Best AI-Powered Workflow Story — case study
 
-> **Status: draft. Complete the JetBrains session section before submitting.**
-> This file is the bonus-prize entry (`docs/AI_SHOWCASE.md` in the public repo).
-> The bonus is judged on how clearly it shows the use of JetBrains IDEs, Junie or
-> JetBrains Air, so the session log below has to be real.
+Bonus-prize entry for **Fearless Draft Room** (Category 2, LoL). Tools: JetBrains AI Coding Agent **Junie** (CLI v1468.30) on a JetBrains account carrying the hackathon's All Products Pack and AI Ultimate licences, with project constraints committed in `.junie/guidelines.md`.
 
-## The build in one paragraph
+## The lesson in one line
 
-Fearless Draft Room is a React + TypeScript app with a pure engine, a data
-pipeline and a trained model. The work split along a line that turned out to be
-the useful lesson: the engine — draft order, Fearless carry-over, scouting maths,
-recommendation ranking — is where correctness matters and where 23 unit tests
-live; the UI and the docs are where iteration speed matters. An AI coding agent
-is good at the second and dangerous at the first unless the constraints are
-written down before it starts.
+An AI coding agent is fast and confident, so the only thing that makes it useful on a statistics product is written constraints and a test suite that can contradict it.
 
-## What made the AI work usable
+## What the constraints had to say
 
-**Constraints in the repo, not in the prompt.** `.junie/guidelines.md` states the
-rules the agent cannot infer: the engine stays free of React and I/O, state is
-immutable, Fearless rules live in one file, never fabricate data to fill a
-screen, never remove a sample size or an error bar to make the UI tidier. Every
-one of those came from a mistake that would otherwise have been repeated.
+`.junie/guidelines.md` was written before the agent touched the repo, because every rule in it comes from a way this kind of project goes wrong:
 
-**Tests as the contract.** The agent proposed engine changes; `npm test` decided.
-Two examples worth telling:
+- **The engine stays pure.** Everything in `src/engine/` is free of React and I/O so it can be tested without a browser. An agent "fixing the UI" by moving logic into a component destroys that.
+- **State is immutable.** `DraftState` and `SeriesGame` are returned from pure functions, never mutated in place.
+- **Never invent data to fill a screen.** The public data source has no ban columns. The tempting fix is to fabricate them; the rule is to show zero and say why.
+- **Never remove a sample size or an error bar to make the UI tidier.** A coach reading "73%" off four games will over-prepare.
 
-- The first win-probability model scored **AUC 0.45** — worse than a coin flip.
-  The fix was not a better optimiser, it was a better question: include team
-  strength (a chronological Elo pass) so the model predicts games instead of
-  noise, which took cross-validated AUC to 0.625. That reframing changed the
-  product copy too: the UI now says the model compares two known teams, and
-  refuses to present a global champion tier list.
-- The counter plan originally suggested the same three champions for every
-  opponent threat, because it ranked by model weight alone. A role check —
-  a counter has to be legal in the threat's role — made the panel mean something.
+## Where the AI genuinely helped
 
-**Data honesty as a feature.** The public source has no ban columns. The tempting
-move is to fill them. The repo rule is the opposite: show zero bans, explain why,
-and support bans in the import path. A judge can check every number in the app
-against the committed dataset.
+**Orientation on unfamiliar code.** First task: read the two core engine files and explain how Fearless lockouts are computed, changing nothing. Junie traced `lockoutsForGame` -> `carryOver` -> `FearlessMode` correctly — a cheap way to check it had the right model of the domain before it wrote anything.
 
-## Where the AI slowed things down
+**Closing a real gap.** Second task: `src/engine/series.ts` — the module that serialises a series plan to CSV and Markdown — had no tests, exactly the hole that is easy to leave and expensive to find later. Junie wrote `src/engine/series.test.ts` covering lockout carry-over between games, per-side score counting, and the CSV row shape including the model probability, then ran the suite. Re-run independently: 27 tests, 4 files, all passing; build type-checks clean. Small, reviewable diff — which is the point.
 
-Rate limits. The Leaguepedia API throttles hard, and the first fetch script lost
-its progress every time it was killed. The fix was mechanical but easy to miss:
-cache every API response by query hash so a re-run resumes. The lesson: when an
-agent writes a network pipeline, ask for resumability in the first version, not
-the third.
+## Where the AI would have hurt
 
-## JetBrains session (fill in)
-
-```
-IDE / version:
-Junie tasks and what each produced:
-  1.
-  2.
-  3.
-What I rejected from the agent and why:
-Time saved (rough):
-```
+The win-probability model. The first version scored **AUC 0.45** on cross-validation — worse than a coin flip — because it modelled champion presence only. The fix was not a better optimiser, it was a better question: add a chronological team-strength (Elo) term so the model predicts games instead of noise, which took cross-validated AUC to 0.625. An agent handed "make the model better" would have tuned hyper-parameters on a broken feature set and reported a nicer number. What caught it was a metric with a floor, and a rule that the weak number goes in the README rather than away.
 
 ## What I would tell another builder
 
-Write the invariants down first. An agent will happily produce a beautiful
-dashboard on top of a model that does not work; the thing that saved this project
-was a test suite over the engine and a rule that says out loud when the numbers
-are weak.
+Write the invariants down first, put the numbers where a judge can check them, and give the agent work with a pass/fail signal — a test file, a failing case, a metric. "Improve the dashboard" gets you a prettier dashboard on top of a model that does not work. "This module has no tests; cover these three behaviours and make the suite pass" gets you something you can verify in a minute.
