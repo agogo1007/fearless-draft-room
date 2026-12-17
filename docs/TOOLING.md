@@ -12,7 +12,7 @@ The hackathon issued two promotional codes (two months each). Both were redeemed
 
 **Task 1 — engine orientation (no files changed).** Read `src/engine/draft.ts` and `src/engine/types.ts` and explain how Fearless lockouts are computed. Junie traced `lockoutsForGame` -> `carryOver` and reported that `FearlessMode` decides whether only picks or picks and bans carry over — a correct read of the code. This was the cheap check that it understood the domain before it was allowed to write.
 
-**Task 2 — the missing test file (files changed).** `src/engine/series.ts` had no tests. Prompt: add `src/engine/series.test.ts` covering `addGame` carrying Fearless lockouts from earlier games, `seriesScore` counting wins per side, and `seriesToCSV` emitting one row per game with the model probability; follow the style of `draft.test.ts`; run `npm test`. Junie created the file and ran the suite. Verified independently afterwards: 27 tests across 4 files passing, and `npm run build` clean.
+**Task 2 — the missing test file (files changed).** `src/engine/series.ts` had no tests. Prompt: add `src/engine/series.test.ts` covering `addGame` carrying Fearless lockouts from earlier games, `seriesScore` counting wins per side, and `seriesToCSV` emitting one row per game with the model probability; follow the style of `draft.test.ts`; run `npm test`. Junie created the file and ran the suite. Verified independently afterwards: 26 tests across 4 files passing, and `npm run build` clean.
 
 ## What Junie did not do
 

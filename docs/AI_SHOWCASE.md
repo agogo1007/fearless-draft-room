@@ -19,7 +19,7 @@ An AI coding agent is fast and confident, so the only thing that makes it useful
 
 **Orientation on unfamiliar code.** First task: read the two core engine files and explain how Fearless lockouts are computed, changing nothing. Junie traced `lockoutsForGame` -> `carryOver` -> `FearlessMode` correctly — a cheap way to check it had the right model of the domain before it wrote anything.
 
-**Closing a real gap.** Second task: `src/engine/series.ts` — the module that serialises a series plan to CSV and Markdown — had no tests, exactly the hole that is easy to leave and expensive to find later. Junie wrote `src/engine/series.test.ts` covering lockout carry-over between games, per-side score counting, and the CSV row shape including the model probability, then ran the suite. Re-run independently: 27 tests, 4 files, all passing; build type-checks clean. Small, reviewable diff — which is the point.
+**Closing a real gap.** Second task: `src/engine/series.ts` — the module that serialises a series plan to CSV and Markdown — had no tests, exactly the hole that is easy to leave and expensive to find later. Junie wrote `src/engine/series.test.ts` covering lockout carry-over between games, per-side score counting, and the CSV row shape including the model probability, then ran the suite. Re-run independently: 26 tests, 4 files, all passing; build type-checks clean. Small, reviewable diff — which is the point.
 
 ## Where the AI would have hurt
 
